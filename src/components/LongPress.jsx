@@ -76,8 +76,7 @@ export default function LongPress({ onUnlock }) {
             cy="80"
             r="72"
             strokeDasharray={circumference}
-            // An attribute, not a class rule, so the unlock can turn it green
-            stroke="#C9A96E"
+            stroke="#000000"
             initial={false}
             animate={ringState[state]}
             custom={wasUnlocked.current}
@@ -85,7 +84,7 @@ export default function LongPress({ onUnlock }) {
               rest: (fromUnlocked) => ({
                 strokeDashoffset: circumference,
                 opacity: 0,
-                stroke: "#C9A96E",
+                stroke: "#000000",
                 transition: fromUnlocked ? { duration: 0 } : ui,
               }),
               pressed: {
@@ -99,7 +98,7 @@ export default function LongPress({ onUnlock }) {
               unlocked: {
                 strokeDashoffset: 0,
                 opacity: 1,
-                stroke: "#2fbf71",
+                stroke: "#000000",
                 transition: { duration: 0.2 },
               },
             }}
@@ -221,11 +220,11 @@ function Stylesheet() {
       }
 
       .lp-track {
-        stroke: rgba(255,255,255,0.10);
+        stroke: #eceef2;
       }
 
       .lp-progress {
-        /* stroke set via motion prop for gold/green */
+        /* stroke set via motion prop - black */
       }
 
       .lp-button {
@@ -241,17 +240,16 @@ function Stylesheet() {
         background: #ffffff;
         color: #18222e;
         box-shadow:
-          0 0 0 1px rgba(255,255,255,0.08),
-          0 1px 2px rgba(0,0,0,0.35),
-          0 12px 36px rgba(0,0,0,0.45),
-          0 0 22px rgba(201,169,110,0.14);
+          0 0 0 1px rgba(24, 34, 46, 0.06),
+          0 1px 2px rgba(24, 34, 46, 0.06),
+          0 8px 24px rgba(24, 34, 46, 0.08);
         cursor: pointer;
         touch-action: none;
         -webkit-touch-callout: none;
       }
 
       .lp-button:focus-visible {
-        outline: 2px solid #C9A96E;
+        outline: 2px solid #000000;
         outline-offset: 6px;
       }
 
@@ -274,11 +272,10 @@ function Stylesheet() {
 
       .lp-label {
         margin: 0;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: rgba(255,255,255,0.62);
+        letter-spacing: -0.01em;
+        color: #60687a;
       }
     `}</style>
   )
