@@ -19,6 +19,8 @@ export default function CompactCoverCard({ onExpand }) {
         beamDelayMax={3}
         beamDuration={4.2}
         gridColor="rgba(0,0,0,0.07)"
+        videoSrc="/card-video.mp4"
+        videoOpacity={0.52}
       >
         <Card className="warp-card" onClick={onExpand} role="button" tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && onExpand()}

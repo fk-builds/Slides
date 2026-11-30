@@ -39,6 +39,8 @@ export const WarpBackground = ({
   beamDelayMin = 0,
   beamDuration = 3,
   gridColor = "rgba(0,0,0,0.06)",
+  videoSrc,
+  videoOpacity = 0.42,
   ...props
 }) => {
   const generateBeams = useCallback(() => {
@@ -60,6 +62,20 @@ export const WarpBackground = ({
 
   return (
     <div className={cn("warp-official-root", className)} {...props}>
+      {videoSrc && (
+        <video
+          className="warp-video"
+          src={videoSrc}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          style={{ opacity: videoOpacity }}
+        />
+      )}
+      {videoSrc && <div className="warp-video-overlay" aria-hidden="true" />}
       <div
         style={{
           "--perspective": `${perspective}px`,
