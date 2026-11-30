@@ -1,7 +1,21 @@
-/* Global index styles - minimal */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #050505;
+  color: #fff;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+button { font: inherit; }
+#root { min-height: 100svh; }
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
-body {
-  overflow: hidden;
-  background: #050505;
-}
+* { -webkit-tap-highlight-color: transparent; }
