@@ -1,0 +1,262 @@
+/* Phase 3 — Expandable Cover Profile — WHITE SIMPLE like Unlock */
+.phase3 {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #18222e;
+  isolation: isolate;
+}
+.phase3-header-simple {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 4vw, 44px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+.p3-brand-simple { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: 0.16em; color: #18222e; }
+.p3-brand-simple span { color: #000; font-weight: 400; }
+.p3-phase-simple { font: 400 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.42); }
+
+.phase3-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px clamp(16px, 4vw, 40px);
+  min-height: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+.phase3.is-expanded .phase3-stage {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+}
+
+/* Compact */
+.phase3-compact-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+}
+.compact-motion-wrap { width: 100%; }
+.cc-card {
+  position: relative;
+  width: 100%;
+  padding: 22px 20px 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 10px 34px rgba(0,0,0,0.07), 0 1px 0 rgba(0,0,0,0.04) inset;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.cc-card:hover { border-color: rgba(0,0,0,0.14); box-shadow: 0 14px 40px rgba(0,0,0,0.09), 0 1px 0 rgba(0,0,0,0.05) inset; }
+.cc-top { display: flex; align-items: center; gap: 10px; }
+.cc-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #000; color: #fff;
+  display: grid; place-items: center;
+}
+.cc-kicker { font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #000; }
+.cc-title { margin: 0; font: 600 16px/1.2 'Poppins', sans-serif; color: #000; }
+.cc-sub { margin: 0; font: 400 13px/1.5 'Poppins', sans-serif; color: #60687a; }
+.cc-cta {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 4px;
+  font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #000;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  padding-top: 12px;
+}
+.cc-arrow { font-size: 13px; }
+.cc-corner { position: absolute; width: 14px; height: 14px; border-color: rgba(0,0,0,0.08); border-style: solid; }
+.cc-corner.tl { top: 12px; left: 12px; border-width: 1.2px 0 0 1.2px; border-radius: 8px 0 0 0; }
+.cc-corner.br { bottom: 12px; right: 12px; border-width: 0 1.2px 1.2px 0; border-radius: 0 0 8px 0; }
+.phase3-compact-hint { margin: 0; font: 400 11px/1 'Poppins', sans-serif; color: rgba(0,0,0,0.42); text-align: center; }
+
+/* Expanded */
+.phase3-expanded {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+.expanded-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  margin: 12px clamp(12px, 3vw, 24px) 0;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+.expanded-bar-left { display: flex; align-items: center; gap: 10px; font: 600 11px/1 'Poppins', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #000; }
+.bar-icon { width: 24px; height: 24px; border-radius: 8px; background: #000; color: #fff; display: grid; place-items: center; font-size: 12px; }
+.bar-dot { width: 6px; height: 6px; border-radius: 50%; background: #000; }
+.bar-title { color: #60687a; font-weight: 400; }
+.collapse-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 14px;
+  border-radius: 999px;
+  background: #000; color: #fff;
+  border: 1px solid #000;
+  font: 600 11px/1 'Poppins', sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer;
+}
+.collapse-btn span:last-child { font-size: 16px; line-height: 1; }
+
+.phase3-expanded-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 22px clamp(18px, 4vw, 36px) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,0.14) transparent;
+}
+.phase3-expanded-scroll::-webkit-scrollbar { width: 6px; }
+.phase3-expanded-scroll::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 999px; }
+
+/* Hero */
+.expanded-hero { display: flex; flex-direction: column; gap: 22px; }
+.expanded-title-block { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.expanded-kicker { font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: #000; }
+.expanded-title {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: clamp(26px, 5.2vw, 44px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #000;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.expanded-gold-line { width: 84px; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.22), transparent); }
+
+.expanded-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.expanded-left, .expanded-right {
+  padding: 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+
+/* Presenter Identity */
+.pi-wrap { display: flex; gap: 14px; align-items: center; }
+.pi-photo { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; flex-shrink: 0; background: #f5f5f5; border: 1px solid rgba(0,0,0,0.06); }
+.pi-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pi-avatar { width: 100%; height: 100%; display: grid; place-items: center; font: 700 20px/1 'Poppins', sans-serif; color: #fff; background: #000; }
+.pi-info { min-width: 0; }
+.pi-kicker { font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(0,0,0,0.42); margin-bottom: 6px; }
+.pi-name { margin: 0; font: 700 16px/1.1 'Poppins', sans-serif; color: #000; }
+.pi-role { margin-top: 4px; font: 400 12px/1.4 'Poppins', sans-serif; color: #60687a; }
+
+/* Teacher Credit */
+.tc-wrap { text-align: center; padding: 6px 0; }
+.tc-label { font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,0,0,0.42); margin-bottom: 10px; }
+.tc-name { font: 600 18px/1.1 'Playfair Display', serif; color: #000; }
+.tc-line { width: 44px; height: 1px; background: rgba(0,0,0,0.14); margin: 14px auto 0; }
+
+/* Topics */
+.to-wrap { display: flex; flex-direction: column; gap: 12px; }
+.to-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 10px; }
+.to-kicker { font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #000; }
+.to-count { font: 400 11px/1 'Poppins', sans-serif; color: rgba(0,0,0,0.42); }
+.to-list { display: grid; gap: 8px; }
+.to-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.to-item:hover { border-color: rgba(0,0,0,0.12); transform: translateY(-1px); }
+.to-num { font: 700 11px/1 'Poppins', sans-serif; color: #000; min-width: 22px; }
+.to-title { font: 400 13px/1.4 'Poppins', sans-serif; color: #18222e; }
+
+/* Continue */
+.phase3-continue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 6px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  margin-top: 4px;
+}
+.phase3-continue .continue-btn {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  background: transparent; border: none; cursor: pointer;
+  font: 600 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #000;
+}
+.phase3-continue .continue-arrow { font-size: 14px; }
+.continue-hint { font: 400 11px/1 'Poppins', sans-serif; color: rgba(0,0,0,0.42); }
+
+/* Phase 4 placeholder - white simple */
+.phase4 {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18222e;
+}
+.phase4-center {
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 24px;
+}
+.phase4-eyebrow { display: inline-flex; align-items: center; gap: 14px; font: 500 10px/1 'Poppins', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: #000; }
+.phase4-eyebrow .eyebrow-line { width: 22px; height: 1px; background: rgba(0,0,0,0.14); }
+.phase4-title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(32px, 6vw, 64px); line-height: 0.96; letter-spacing: -0.03em; color: #000; display: flex; flex-direction: column; gap: 4px; }
+.phase4-title .gold { color: #000; font-style: italic; }
+.phase4-sub { margin: 0; font: 300 14px/1.6 'Poppins', sans-serif; color: #60687a; }
+.phase4-divider { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.14), transparent); }
+.phase4-meta { font: 400 11px/1 'Poppins', sans-serif; color: rgba(0,0,0,0.42); }
+
+@media (max-width: 760px) {
+  .expanded-grid { grid-template-columns: 1fr; }
+  .phase3-header-simple { padding: 16px 18px; }
+  .p3-phase-simple { display: none; }
+  .pi-wrap { flex-direction: row; }
+  .to-item { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase3 * { transition: none !important; animation: none !important; }
+}
