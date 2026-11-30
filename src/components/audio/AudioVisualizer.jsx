@@ -33,7 +33,7 @@ export default function AudioVisualizer({ isPlaying, isMuted }) {
             style={{
               height: `${10 + h * 22}px`,
               opacity: active ? 0.95 : 0.28,
-              background: i % 2 === 0 ? '#C9A96E' : '#ffffff',
+              background: i % 2 === 0 ? '#000000' : 'rgba(0,0,0,0.32)',
               transition: active ? 'height 120ms linear' : 'height 420ms ease, opacity 320ms ease',
               transitionDelay: `${i * 18}ms`,
             }}

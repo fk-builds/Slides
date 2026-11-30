@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { TEACHER_NAME, PRESENTATION_TITLE, AUTO_ADVANCE_DELAY } from '../config/presentationConfig'
+import { TEACHER_NAME, PRESENTATION_TITLE } from '../config/presentationConfig'
 import useWelcomeAudio from '../hooks/useWelcomeAudio'
 import AudioVisualizer from '../components/audio/AudioVisualizer'
 
@@ -30,10 +30,9 @@ export default function Phase2Welcome({ onAdvance, active = true }) {
   const [revealed, setRevealed] = useState(false)
   const [showTeacher, setShowTeacher] = useState(false)
   const hasAdvancedRef = useRef(false)
-  const timerRef = useRef(null)
   const containerRef = useRef(null)
 
-  // Audio
+  // Audio — NO auto-advance, only manual
   const {
     isPlaying,
     isMuted,
@@ -46,15 +45,13 @@ export default function Phase2Welcome({ onAdvance, active = true }) {
   } = useWelcomeAudio({
     active,
     onComplete: () => {
-      // Only auto-advance if not already advanced
-      goToPhase3()
+      // Do nothing — user must scroll manually
     },
   })
 
   const goToPhase3 = useCallback(() => {
     if (hasAdvancedRef.current) return
     hasAdvancedRef.current = true
-    if (timerRef.current) clearTimeout(timerRef.current)
     stopAll()
     onAdvance?.()
   }, [onAdvance, stopAll])
@@ -67,24 +64,10 @@ export default function Phase2Welcome({ onAdvance, active = true }) {
     return () => { clearTimeout(t1); clearTimeout(t2) }
   }, [active])
 
-  // Fallback timer — only if active and not yet advanced
+  // Reset advance guard when becoming active
   useEffect(() => {
-    if (!active) return
-    hasAdvancedRef.current = false
-    timerRef.current = setTimeout(() => {
-      goToPhase3()
-    }, AUTO_ADVANCE_DELAY)
-    return () => { if (timerRef.current) clearTimeout(timerRef.current) }
-  }, [active, goToPhase3])
-
-  // Cleanup on unmount / inactive
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current)
-      // stopAll handled in goToPhase3, but also clean if component unmounts without advance
-      // we don't call stopAll here if still active elsewhere — parent controls
-    }
-  }, [])
+    if (active) hasAdvancedRef.current = false
+  }, [active])
 
   // Manual navigation: wheel
   useEffect(() => {
