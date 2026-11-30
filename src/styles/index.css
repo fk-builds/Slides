@@ -1,0 +1,7 @@
+/* Global index styles - minimal */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  overflow: hidden;
+  background: #050505;
+}
