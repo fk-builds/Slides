@@ -1,0 +1,336 @@
+/* Phase 2 — Cinematic Teacher Welcome — Deep Black #050505 */
+.phase2-cinematic {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+}
+.p2c-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #050505;
+}
+.p2c-gradient {
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(ellipse 820px 520px at 50% -8%, rgba(201,169,110,0.10), transparent 62%),
+    radial-gradient(ellipse 760px 520px at 88% 88%, rgba(120,100,62,0.055), transparent 62%),
+    radial-gradient(ellipse 900px 700px at 14% 92%, rgba(255,255,255,0.028), transparent 60%),
+    radial-gradient(ellipse 1200px 800px at 50% 50%, rgba(255,255,255,0.015), transparent 70%);
+}
+.p2c-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.68) 96%), linear-gradient(180deg, rgba(0,0,0,0.18), transparent 32%, transparent 74%, rgba(0,0,0,0.52));
+}
+.p2c-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  mix-blend-mode: soft-light;
+}
+.p2c-gold-wash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120vw;
+  height: 120vh;
+  transform: translate(-50%, -48%);
+  background: radial-gradient(ellipse 620px 420px at 50% 42%, rgba(201,169,110,0.065), transparent 72%);
+}
+.p2c-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(22px);
+  opacity: 0.32;
+}
+.p2c-orb.orb1 { width: 520px; height: 520px; right: -120px; top: -80px; background: radial-gradient(circle at 40% 30%, rgba(201,169,110,0.07), transparent 68%); }
+.p2c-orb.orb2 { width: 440px; height: 440px; left: -100px; bottom: -100px; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.032), transparent 68%); }
+
+.p2c-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(18px, 4vw, 44px);
+  gap: 16px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.p2c-brand { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: 0.16em; color: #fff; }
+.p2c-brand span { color: #C9A96E; font-weight: 400; }
+.p2c-phase { font: 400 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+
+.p2c-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px clamp(18px, 5vw, 48px);
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.p2c-center::-webkit-scrollbar { display: none; }
+
+.p2c-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font: 500 10px/1 'Poppins', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #C9A96E;
+}
+.p2c-eyebrow .eyebrow-line { width: 22px; height: 1px; background: rgba(201,169,110,0.5); }
+.p2c-eyebrow .eyebrow-text { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0; }
+
+.p2c-teacher-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+.p2c-respected {
+  font: 500 11px/1 'Poppins', sans-serif;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.52);
+}
+.p2c-teacher-name {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #E8D5B5;
+  text-shadow: 0 0 24px rgba(201,169,110,0.18);
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.p2c-teacher-name .teacher-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.p2c-gold-line {
+  width: 88px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  transform-origin: center;
+}
+
+.p2c-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 640px;
+  width: 100%;
+  margin-top: 6px;
+}
+.p2c-line {
+  margin: 0;
+  font: 300 14px/1.7 'Poppins', sans-serif;
+  color: rgba(255,255,255,0.82);
+  text-wrap: balance;
+}
+.p2c-line.muted { color: rgba(255,255,255,0.58); font-size: 13px; }
+.p2c-cta {
+  margin: 0;
+  font: 400 13px/1.6 'Poppins', sans-serif;
+  color: rgba(255,255,255,0.92);
+  font-style: italic;
+}
+.p2c-line .sw-word, .p2c-cta .sw-word, .p2c-eyebrow .sw-word { will-change: transform, filter, opacity; }
+
+.p2c-audio-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  width: 100%;
+  max-width: 520px;
+}
+.av-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.av-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 32px;
+}
+.av-bar {
+  width: 3px;
+  border-radius: 999px;
+  min-height: 6px;
+}
+.av-label {
+  font: 500 9px/1 'Poppins', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.42);
+}
+.p2c-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.av-btn {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.09);
+  color: rgba(255,255,255,0.84);
+  font: 500 11px/1 'Poppins', sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+.av-btn:hover { background: rgba(255,255,255,0.09); border-color: rgba(201,169,110,0.22); transform: translateY(-1px); }
+.av-btn:active { transform: translateY(0) scale(0.98); }
+.av-status {
+  font: 400 11px/1 'Poppins', sans-serif;
+  color: rgba(255,255,255,0.42);
+  min-height: 14px;
+}
+
+.p2c-tap-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #050505;
+  border: 1px solid #fff;
+  font: 600 11px/1 'Poppins', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.32);
+  transition: transform 180ms ease;
+}
+.p2c-tap-audio:hover { transform: translateY(-1px); }
+.p2c-tap-audio .tap-dot { width: 7px; height: 7px; border-radius: 50%; background: #C9A96E; box-shadow: 0 0 8px rgba(201,169,110,0.55); animation: tapPulse 1.2s ease infinite; }
+@keyframes tapPulse { 0%,100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+
+.p2c-continue {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0 0 22px;
+  flex-shrink: 0;
+}
+.continue-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.52);
+  cursor: pointer;
+  font: 400 10px/1 'Poppins', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+.continue-btn:hover { color: rgba(255,255,255,0.82); }
+.continue-arrow { font-size: 14px; line-height: 1; display: block; }
+
+.p2c-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: #050505;
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .p2c-header { padding: 18px 18px; }
+  .p2c-phase { display: none; }
+  .p2c-teacher-name { font-size: clamp(30px, 8vw, 48px); }
+  .p2c-center { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p2c-center * { transition: none !important; animation: none !important; filter: none !important; }
+}
+
+/* Phase 3 placeholder — also deep black */
+.phase3 {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  height: 100dvh;
+  background: #050505;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+.phase3-bg { position: absolute; inset: 0; z-index: 0; background: #050505; }
+.phase3-gradient {
+  position: absolute; inset: -18%;
+  background: radial-gradient(ellipse 760px 520px at 50% 0%, rgba(201,169,110,0.085), transparent 64%), radial-gradient(ellipse 820px 640px at 90% 92%, rgba(255,255,255,0.025), transparent 64%);
+}
+.phase3-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,0.62) 96%); }
+.phase3-grain {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px; mix-blend-mode: soft-light;
+}
+.phase3-orb { position: absolute; border-radius: 50%; filter: blur(18px); }
+.phase3-orb.orb-1 { width: 520px; height: 520px; right: -120px; top: -80px; background: radial-gradient(circle at 40% 30%, rgba(201,169,110,0.06), transparent 68%); }
+.phase3-orb.orb-2 { width: 440px; height: 440px; left: -100px; bottom: -100px; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 68%); }
+.phase3-header { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(18px, 4vw, 44px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.p3-brand { font: 700 11px/1 'Poppins', sans-serif; letter-spacing: 0.16em; color: #fff; }
+.p3-brand span { color: #C9A96E; }
+.p3-phase { font: 400 10px/1 'Poppins', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+.phase3-center {
+  position: relative; z-index: 1; flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px clamp(18px, 5vw, 44px); gap: 16px;
+}
+.phase3-eyebrow { display: inline-flex; align-items: center; gap: 14px; font: 500 10px/1 'Poppins', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A96E; }
+.phase3-eyebrow .eyebrow-line { width: 22px; height: 1px; background: rgba(201,169,110,0.5); }
+.phase3-title { margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(32px, 6vw, 62px); line-height: 0.96; letter-spacing: -0.03em; color: #fff; }
+.phase3-title .line.gold { color: #E8D5B5; font-style: italic; }
+.phase3-sub { margin: 0; max-width: 560px; font: 300 14px/1.7 'Poppins', sans-serif; color: rgba(255,255,255,0.62); }
+.phase3-divider { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,169,110,0.55), transparent); }
+.phase3-meta { font: 400 11px/1 'Poppins', sans-serif; color: rgba(255,255,255,0.42); }
+.phase3-footer { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-top: 1px solid rgba(255,255,255,0.06); font: 400 11px/1.5 'Poppins', sans-serif; color: rgba(255,255,255,0.42); }
+.phase3-veil { position: absolute; inset: 0; z-index: 2; background: #050505; opacity: 0; }
+.phase3.entered .phase3-veil { opacity: 0; }

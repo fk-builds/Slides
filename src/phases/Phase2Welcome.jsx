@@ -1,87 +1,298 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState, useCallback } from 'react'
+import { motion, AnimatePresence } from 'motion/react'
+import { TEACHER_NAME, PRESENTATION_TITLE, AUTO_ADVANCE_DELAY } from '../config/presentationConfig'
+import useWelcomeAudio from '../hooks/useWelcomeAudio'
+import AudioVisualizer from '../components/audio/AudioVisualizer'
 
-export default function Phase2Welcome() {
-  const [entered, setEntered] = useState(false)
+const wordTransition = { type: "spring", stiffness: 260, damping: 30 }
 
+function SplitWords({ text, delay = 0, className, wordClass, blur = true }) {
+  const words = text.split(' ')
+  return (
+    <span className={className} aria-label={text}>
+      {words.map((w, i) => (
+        <motion.span
+          key={`${w}-${i}`}
+          className={`sw-word ${wordClass || ''}`}
+          initial={{ opacity: 0, y: 14, filter: blur ? 'blur(6px)' : 'blur(0px)' }}
+          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+          transition={{ ...wordTransition, delay: delay + i * 0.08 }}
+          style={{ display: 'inline-block', marginRight: '0.28em' }}
+        >
+          {w}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
+export default function Phase2Welcome({ onAdvance, active = true }) {
+  const [revealed, setRevealed] = useState(false)
+  const [showTeacher, setShowTeacher] = useState(false)
+  const hasAdvancedRef = useRef(false)
+  const timerRef = useRef(null)
+  const containerRef = useRef(null)
+
+  // Audio
+  const {
+    isPlaying,
+    isMuted,
+    needsTap,
+    hasError,
+    toggleMute,
+    replay,
+    handleTapToEnable,
+    stopAll,
+  } = useWelcomeAudio({
+    active,
+    onComplete: () => {
+      // Only auto-advance if not already advanced
+      goToPhase3()
+    },
+  })
+
+  const goToPhase3 = useCallback(() => {
+    if (hasAdvancedRef.current) return
+    hasAdvancedRef.current = true
+    if (timerRef.current) clearTimeout(timerRef.current)
+    stopAll()
+    onAdvance?.()
+  }, [onAdvance, stopAll])
+
+  // Reveal sequence
   useEffect(() => {
-    const t = setTimeout(() => setEntered(true), 80)
-    return () => clearTimeout(t)
+    if (!active) return
+    const t1 = setTimeout(() => setRevealed(true), 120)
+    const t2 = setTimeout(() => setShowTeacher(true), 520)
+    return () => { clearTimeout(t1); clearTimeout(t2) }
+  }, [active])
+
+  // Fallback timer — only if active and not yet advanced
+  useEffect(() => {
+    if (!active) return
+    hasAdvancedRef.current = false
+    timerRef.current = setTimeout(() => {
+      goToPhase3()
+    }, AUTO_ADVANCE_DELAY)
+    return () => { if (timerRef.current) clearTimeout(timerRef.current) }
+  }, [active, goToPhase3])
+
+  // Cleanup on unmount / inactive
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+      // stopAll handled in goToPhase3, but also clean if component unmounts without advance
+      // we don't call stopAll here if still active elsewhere — parent controls
+    }
   }, [])
 
+  // Manual navigation: wheel
+  useEffect(() => {
+    if (!active) return
+    const el = containerRef.current
+    if (!el) return
+    const onWheel = (e) => {
+      if (e.deltaY > 18) {
+        e.preventDefault()
+        goToPhase3()
+      }
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [active, goToPhase3])
+
+  // Touch swipe
+  useEffect(() => {
+    if (!active) return
+    const el = containerRef.current
+    if (!el) return
+    let startY = 0
+    const onTouchStart = (e) => { startY = e.touches[0].clientY }
+    const onTouchMove = (e) => {
+      // prevent scroll bounce
+      if (active) e.preventDefault()
+    }
+    const onTouchEnd = (e) => {
+      const endY = e.changedTouches[0].clientY
+      const diff = startY - endY
+      if (diff > 40) goToPhase3() // swipe up
+    }
+    el.addEventListener('touchstart', onTouchStart, { passive: true })
+    el.addEventListener('touchmove', onTouchMove, { passive: false })
+    el.addEventListener('touchend', onTouchEnd, { passive: true })
+    return () => {
+      el.removeEventListener('touchstart', onTouchStart)
+      el.removeEventListener('touchmove', onTouchMove)
+      el.removeEventListener('touchend', onTouchEnd)
+    }
+  }, [active, goToPhase3])
+
   return (
-    <div className={`phase2 ${entered ? 'entered' : ''}`}>
-      {/* Matching ambient background for continuity */}
-      <div className="phase2-bg" aria-hidden="true">
-        <div className="phase2-bg-gradient" />
-        <div className="phase2-bg-vignette" />
-        <div className="phase2-bg-grain" />
-        <div className="phase2-ambient orb-a" />
-        <div className="phase2-ambient orb-b" />
+    <div ref={containerRef} className={`phase2-cinematic ${active ? 'active' : ''} ${revealed ? 'revealed' : ''}`}>
+      {/* Background */}
+      <div className="p2c-bg" aria-hidden="true">
+        <div className="p2c-gradient" />
+        <div className="p2c-vignette" />
+        <div className="p2c-grain" />
+        <div className="p2c-gold-wash" />
+        <div className="p2c-orb orb1" />
+        <div className="p2c-orb orb2" />
       </div>
 
-      {/* Thin top bar */}
-      <header className="phase2-header">
-        <div className="p2-brand">ECONOMICS<span> / FIELD NOTES</span></div>
-        <div className="p2-phase">Phase 02 — Welcome</div>
+      {/* Top bar */}
+      <header className="p2c-header">
+        <div className="p2c-brand">CINEMATIC<span> • WELCOME</span></div>
+        <div className="p2c-phase">Phase 02 — Teacher Welcome</div>
       </header>
 
-      <main className="phase2-center">
-        <div className="phase2-eyebrow">
+      {/* Center composition */}
+      <main className="p2c-center">
+        {/* Eyebrow */}
+        <motion.div
+          className="p2c-eyebrow"
+          initial={{ opacity: 0, y: 8, filter: 'blur(6px)' }}
+          animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+          transition={{ ...wordTransition, delay: 0.1 }}
+        >
           <span className="eyebrow-line" aria-hidden="true" />
-          <span>Unlocked — Your experience begins</span>
+          <SplitWords text="AN HONOUR TO WELCOME" delay={0.18} className="eyebrow-text" />
           <span className="eyebrow-line" aria-hidden="true" />
-        </div>
+        </motion.div>
 
-        <h1 className="phase2-title">
-          <span className="line">YOUR EXPERIENCE</span>
-          <span className="line gold">BEGINS</span>
-        </h1>
-
-        <p className="phase2-subtitle">
-          Welcome to the immersive presentation on{' '}
-          <em>Low Agricultural Production in Pakistan</em>. This is the Phase 02
-          placeholder — the animated welcome and teacher introduction will live here next.
-        </p>
-
-        <div className="phase2-divider" aria-hidden="true" />
-
-        <div className="phase2-cards">
-          <div className="p2-card">
-            <div className="p2-card-kicker">Next — Phase 03</div>
-            <div className="p2-card-title">Expandable Cover Profile</div>
-            <div className="p2-card-desc">Personal & presentation introduction</div>
-          </div>
-          <div className="p2-card">
-            <div className="p2-card-kicker">Then — Phase 04</div>
-            <div className="p2-card-title">Interactive 3D Globe</div>
-            <div className="p2-card-desc">Selectable slides with full-screen views</div>
-          </div>
-        </div>
-
-        <div className="phase2-actions">
-          <button
-            type="button"
-            className="p2-primary"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        {/* Respected + Teacher Name */}
+        <div className="p2c-teacher-block">
+          <motion.div
+            className="p2c-respected"
+            initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+            animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ ...wordTransition, delay: 0.42 }}
           >
-            <span>Continue</span>
-            <span className="arrow" aria-hidden="true">→</span>
-          </button>
-          <div className="p2-hint">
-            <span className="dot" aria-hidden="true" />
-            Phase 02 is ready for full animation & audio integration
-          </div>
+            RESPECTED
+          </motion.div>
+
+          {/* Teacher name — strongest emphasis, gold */}
+          <AnimatePresence>
+            {showTeacher && (
+              <motion.h1
+                className="p2c-teacher-name"
+                initial={{ opacity: 0, y: 18, filter: 'blur(8px)', scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)', scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ type: "spring", stiffness: 180, damping: 22, delay: 0.1 }}
+              >
+                {TEACHER_NAME.split(' ').map((w, i) => (
+                  <motion.span
+                    key={w + i}
+                    className="teacher-word"
+                    initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    transition={{ ...wordTransition, delay: 0.22 + i * 0.09 }}
+                    style={{ display: 'inline-block', marginRight: '0.22em' }}
+                  >
+                    {w}
+                  </motion.span>
+                ))}
+              </motion.h1>
+            )}
+          </AnimatePresence>
+          <motion.div
+            className="p2c-gold-line"
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={showTeacher ? { scaleX: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
+            aria-hidden="true"
+          />
         </div>
+
+        {/* Welcome lines */}
+        <div className="p2c-lines">
+          <motion.p
+            className="p2c-line"
+            initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+            animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ ...wordTransition, delay: 0.72 }}
+          >
+            <SplitWords text="Welcome to our presentation." delay={0.78} />
+          </motion.p>
+          <motion.p
+            className="p2c-line muted"
+            initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+            animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ ...wordTransition, delay: 0.88 }}
+          >
+            <SplitWords text={`on ${PRESENTATION_TITLE}`} delay={0.94} />
+          </motion.p>
+          <motion.p
+            className="p2c-cta"
+            initial={{ opacity: 0, y: 10, filter: 'blur(6px)' }}
+            animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
+            transition={{ ...wordTransition, delay: 1.04 }}
+          >
+            <SplitWords text="Let's begin this journey." delay={1.1} />
+          </motion.p>
+        </div>
+
+        {/* Audio visualizer + controls */}
+        <motion.div
+          className="p2c-audio-row"
+          initial={{ opacity: 0, y: 12 }}
+          animate={revealed ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1.18, duration: 0.6, ease: [0.22,1,0.36,1] }}
+        >
+          <AudioVisualizer isPlaying={isPlaying} isMuted={isMuted} />
+          <div className="p2c-audio-controls">
+            <button type="button" className="av-btn" onClick={toggleMute} aria-label={isMuted ? 'Unmute' : 'Mute'}>
+              {isMuted ? 'Unmute' : 'Mute'}
+            </button>
+            <button type="button" className="av-btn" onClick={replay} aria-label="Replay welcome">
+              Replay
+            </button>
+            <span className="av-status">
+              {hasError ? 'Audio unavailable — using speech' : isPlaying ? 'Voice playing' : 'Ready'}
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Tap to enable audio */}
+        <AnimatePresence>
+          {needsTap && (
+            <motion.button
+              className="p2c-tap-audio"
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.32 }}
+              onClick={handleTapToEnable}
+            >
+              <span className="tap-dot" aria-hidden="true" />
+              Tap to enable audio
+            </motion.button>
+          )}
+        </AnimatePresence>
       </main>
 
-      <footer className="phase2-footer">
-        <span>Presented by Fawad Khan — Department of Economics</span>
-        <span className="sep">•</span>
-        <span>Architecture ready for Phases 03 & 04</span>
-      </footer>
+      {/* Manual navigation */}
+      <motion.div
+        className="p2c-continue"
+        initial={{ opacity: 0, y: 8 }}
+        animate={revealed ? { opacity: 1, y: 0 } : {}}
+        transition={{ delay: 1.35, duration: 0.5 }}
+      >
+        <button type="button" className="continue-btn" onClick={goToPhase3} aria-label="Continue to next phase">
+          <span>SCROLL TO CONTINUE</span>
+          <motion.span
+            className="continue-arrow"
+            animate={{ y: [0, 5, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            aria-hidden="true"
+          >
+            ↓
+          </motion.span>
+        </button>
+      </motion.div>
 
-      {/* Subtle entrance veil */}
-      <div className="phase2-veil" aria-hidden="true" />
+      {/* Veil for exit */}
+      <div className="p2c-veil" aria-hidden="true" />
     </div>
   )
 }
