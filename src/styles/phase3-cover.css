@@ -43,7 +43,7 @@
   padding: 0;
 }
 
-/* Compact - Warp Background */
+/* Compact - Warp Background Official */
 .phase3-compact-wrap {
   display: flex;
   flex-direction: column;
@@ -54,8 +54,8 @@
 }
 .warp-card-wrap { width: 100%; }
 
-/* WarpBackground */
-.warp-bg {
+/* WarpBackground Official - custom CSS to replace Tailwind */
+.warp-official-root {
   position: relative;
   width: 100%;
   border-radius: 20px;
@@ -63,53 +63,67 @@
   background: #ffffff;
   border: 1px solid rgba(0,0,0,0.07);
   box-shadow: 0 10px 34px rgba(0,0,0,0.07);
+  padding: 24px;
 }
-.warp-grid {
+.warp-perspective {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.55;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 78%);
-}
-.warp-beams {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 50%;
   overflow: hidden;
   pointer-events: none;
+  perspective: var(--perspective);
+  transform-style: preserve-3d;
+  clip-path: inset(0);
 }
-.warp-beams.top { top: 0; }
-.warp-beams.bottom { bottom: 0; }
-.warp-beam {
+.warp-side {
+  position: absolute;
+  overflow: hidden;
+  background-size: var(--beam-size) var(--beam-size);
+  background-image:
+    linear-gradient(var(--grid-color) 0 1px, transparent 1px var(--beam-size)),
+    linear-gradient(90deg, var(--grid-color) 0 1px, transparent 1px var(--beam-size));
+  background-position: 50% -0.5px, 50% 50%;
+  transform-style: preserve-3d;
+}
+.warp-top {
+  top: 0; left: 0;
+  width: 100%; height: 100cqmax;
+  height: 100%;
+  transform-origin: 50% 0%;
+  transform: rotateX(-90deg);
+  z-index: 2;
+}
+.warp-bottom {
+  top: 100%; left: 0;
+  width: 100%; height: 100%;
+  transform-origin: 50% 0%;
+  transform: rotateX(-90deg);
+}
+.warp-left {
+  top: 0; left: 0;
+  width: 100cqh; height: 100cqmax;
+  height: 100%; width: 100%;
+  transform-origin: 0% 0%;
+  transform: rotate(90deg) rotateX(-90deg);
+}
+.warp-right {
+  top: 0; right: 0;
+  width: 100cqh; height: 100cqmax;
+  height: 100%; width: 100%;
+  transform-origin: 100% 0%;
+  transform: rotate(-90deg) rotateX(-90deg);
+}
+.warp-beam-official {
   position: absolute;
   top: 0;
-  bottom: 0;
-  width: var(--size);
-  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.14), transparent);
-  opacity: 0.45;
-  filter: blur(0.5px);
-  animation: warpMove var(--duration) linear infinite;
-  animation-delay: var(--delay);
-  transform: translateY(-100%);
+  left: var(--x);
+  width: var(--width);
+  aspect-ratio: 1 / var(--aspect-ratio);
+  background: var(--background);
+  /* Tailwind's [background:var(--background)] equivalent */
 }
-.warp-beam.reverse {
-  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.10), transparent);
-  animation-direction: reverse;
-}
-@keyframes warpMove {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 0.5; }
-  90% { opacity: 0.5; }
-  100% { transform: translateY(100%); opacity: 0; }
-}
-.warp-content {
+.warp-official-content {
   position: relative;
   z-index: 1;
-  padding: 6px;
 }
 
 /* Card UI */
@@ -309,7 +323,7 @@
   .p3-phase-simple { display: none; }
   .pi-wrap { flex-direction: row; }
   .to-item { padding: 10px 12px; }
-  .warp-bg { border-radius: 16px; }
+  .warp-official-root { border-radius: 16px; padding: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,46 +1,95 @@
-import React from 'react'
+"use client"
 
-export function WarpBackground({ children, className = "", beamsPerSide = 3, beamSize = 6, beamDelayMax = 3, beamDuration = 4, gridColor = "rgba(0,0,0,0.06)", ...props }) {
+import React, { useCallback, useMemo, useState } from "react"
+import { motion } from "motion/react"
+import { cn } from "@/lib/utils"
+
+const Beam = ({ width, x, delay, duration }) => {
+  const [hue] = useState(() => Math.floor(Math.random() * 360))
+  const [ar] = useState(() => Math.floor(Math.random() * 10) + 1)
+
   return (
-    <div className={`warp-bg ${className}`} {...props}>
-      {/* Grid */}
-      <div className="warp-grid" aria-hidden="true" style={{ '--grid-color': gridColor }} />
-      
-      {/* Beams - top */}
-      <div className="warp-beams top" aria-hidden="true">
-        {Array.from({ length: beamsPerSide }).map((_, i) => (
-          <div
-            key={`t-${i}`}
-            className="warp-beam"
-            style={{
-              '--delay': `${(i * beamDelayMax) / beamsPerSide}s`,
-              '--duration': `${beamDuration + i * 0.8}s`,
-              '--size': `${beamSize}px`,
-              left: `${14 + i * 28}%`,
-            }}
-          />
-        ))}
-      </div>
-      {/* Beams - bottom */}
-      <div className="warp-beams bottom" aria-hidden="true">
-        {Array.from({ length: beamsPerSide }).map((_, i) => (
-          <div
-            key={`b-${i}`}
-            className="warp-beam reverse"
-            style={{
-              '--delay': `${(i * beamDelayMax) / beamsPerSide + 0.6}s`,
-              '--duration': `${beamDuration + i * 0.6}s`,
-              '--size': `${beamSize}px`,
-              left: `${18 + i * 26}%`,
-            }}
-          />
-        ))}
-      </div>
+    <motion.div
+      style={{
+        "--x": `${x}`,
+        "--width": `${width}`,
+        "--aspect-ratio": `${ar}`,
+        "--background": `linear-gradient(hsl(${hue} 80% 60%), transparent)`,
+      }}
+      className="warp-beam-official"
+      initial={{ y: "100cqmax", x: "-50%" }}
+      animate={{ y: "-100%", x: "-50%" }}
+      transition={{
+        duration,
+        delay,
+        repeat: Infinity,
+        ease: "linear",
+      }}
+    />
+  )
+}
 
-      {/* Content */}
-      <div className="warp-content">
-        {children}
+export const WarpBackground = ({
+  children,
+  perspective = 100,
+  className,
+  beamsPerSide = 3,
+  beamSize = 5,
+  beamDelayMax = 3,
+  beamDelayMin = 0,
+  beamDuration = 3,
+  gridColor = "rgba(0,0,0,0.06)",
+  ...props
+}) => {
+  const generateBeams = useCallback(() => {
+    const beams = []
+    const cellsPerSide = Math.floor(100 / beamSize)
+    const step = cellsPerSide / beamsPerSide
+    for (let i = 0; i < beamsPerSide; i++) {
+      const x = Math.floor(i * step)
+      const delay = Math.random() * (beamDelayMax - beamDelayMin) + beamDelayMin
+      beams.push({ x, delay })
+    }
+    return beams
+  }, [beamsPerSide, beamSize, beamDelayMax, beamDelayMin])
+
+  const topBeams = useMemo(() => generateBeams(), [generateBeams])
+  const rightBeams = useMemo(() => generateBeams(), [generateBeams])
+  const bottomBeams = useMemo(() => generateBeams(), [generateBeams])
+  const leftBeams = useMemo(() => generateBeams(), [generateBeams])
+
+  return (
+    <div className={cn("warp-official-root", className)} {...props}>
+      <div
+        style={{
+          "--perspective": `${perspective}px`,
+          "--grid-color": gridColor,
+          "--beam-size": `${beamSize}%`,
+        }}
+        className="warp-perspective"
+      >
+        <div className="warp-side warp-top">
+          {topBeams.map((beam, index) => (
+            <Beam key={`top-${index}`} width={`${beamSize}%`} x={`${beam.x * beamSize}%`} delay={beam.delay} duration={beamDuration} />
+          ))}
+        </div>
+        <div className="warp-side warp-bottom">
+          {bottomBeams.map((beam, index) => (
+            <Beam key={`bottom-${index}`} width={`${beamSize}%`} x={`${beam.x * beamSize}%`} delay={beam.delay} duration={beamDuration} />
+          ))}
+        </div>
+        <div className="warp-side warp-left">
+          {leftBeams.map((beam, index) => (
+            <Beam key={`left-${index}`} width={`${beamSize}%`} x={`${beam.x * beamSize}%`} delay={beam.delay} duration={beamDuration} />
+          ))}
+        </div>
+        <div className="warp-side warp-right">
+          {rightBeams.map((beam, index) => (
+            <Beam key={`right-${index}`} width={`${beamSize}%`} x={`${beam.x * beamSize}%`} delay={beam.delay} duration={beamDuration} />
+          ))}
+        </div>
       </div>
+      <div className="warp-official-content">{children}</div>
     </div>
   )
 }
